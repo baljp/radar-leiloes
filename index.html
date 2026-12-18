@@ -245,6 +245,13 @@ table.cmp tr.clk{cursor:pointer}table.cmp tr.clk:hover td{background:#f8f8fd}
 .news{border-radius:12px;background:#e3f0ff;color:#123a80;padding:10px 14px;font-size:13.5px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.news button{margin-left:auto}
 .gf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.gf>div{background:var(--bg);border-radius:12px;padding:10px 12px}.gf .l{font-size:11.5px;color:var(--mut)}.gf .v{font:700 20px var(--sans);color:var(--navy)}
 @media (max-width:760px){.cbar{bottom:calc(74px + var(--safe-b))}.fi{grid-template-columns:1fr 1fr 1fr;gap:8px}.fl.open #fClr{display:inline-block}}
+.hr{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px}.hr .rg{margin-left:0}
+.sc{font:700 11.5px var(--sans);padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--grybg);color:var(--gry)}.sc.hi{background:var(--posbg);color:var(--pos)}.sc.md{background:var(--ambbg);color:var(--amb)}
+.sig{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.sg{display:inline-flex;align-items:center;gap:7px;font:600 12.5px var(--sans);padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.sg:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mut2)}.sg.v:before{background:#1c9a5b}.sg.y:before{background:#e0a020}.sg.r:before{background:#d0353a}
+.opt select{font:14px var(--sans);padding:7px 9px;border:1px solid var(--line2);border-radius:9px;background:#fff;color:var(--txt)}
+.ntb{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}.ntb b{font:700 34px var(--sans);letter-spacing:-1px;color:var(--navy)}.ntb span{color:var(--mut)}
+.facts .v small{display:block;font:500 11.5px var(--sans);color:var(--mut);letter-spacing:0;margin-top:2px}
 </style>
 </head>
 <body>
@@ -289,7 +296,7 @@ table.cmp tr.clk{cursor:pointer}table.cmp tr.clk:hover td{background:#f8f8fd}
 <select id="fOcu"><option value="">Qualquer ocupação</option><option value="livre">Sem os ocupados</option><option value="deso">Só desocupados e terrenos</option></select>
 <select id="fEnc"><option value="">Em andamento</option><option value="1">Já encerrados</option></select>
 <select id="fConf"><option value="">Qualquer confiança</option><option value="AB">Só confiança alta e boa</option><option value="A">Só confiança alta</option></select>
-<select id="fOrd"><option value="best">Melhores primeiro</option><option value="date">Acontece primeiro</option><option value="cheap">Menor preço</option><option value="desc">Maior desconto sobre o mercado</option><option value="roi">Maior retorno</option><option value="m2">Menor preço por m²</option><option value="new">Entraram por último</option></select>
+<select id="fOrd"><option value="best">Melhores primeiro</option><option value="date">Acontece primeiro</option><option value="cheap">Menor preço</option><option value="desc">Maior desconto sobre o mercado</option><option value="nota">Maior nota</option><option value="roi">Maior retorno</option><option value="m2">Menor preço por m²</option><option value="new">Entraram por último</option></select>
 <button type="button" class="b2" id="fClr" style="display:none">Limpar filtros</button>
 </div>
 <div id="nws"></div>
@@ -339,9 +346,14 @@ table.cmp tr.clk{cursor:pointer}table.cmp tr.clk:hover td{background:#f8f8fd}
 <li><b>Dê lance até</b> é o maior lance que ainda deixa 10% de margem depois de comissão, impostos, cartório, reforma, tempo parado e desocupação.</li>
 <li><b>Dinheiro necessário</b> é quanto você precisa ter para fechar a compra: lance, comissão, ITBI, cartório, reforma e débitos estimados. O filtro “Dinheiro que tenho” usa essa conta.</li>
 <li><b>Novo</b> marca o que entrou na lista nos últimos 3 dias e <b>Baixou</b> mostra quanto o preço mínimo caiu desde a última mudança.</li>
+<li><b>Vale entre</b>: quando a confiança é média ou baixa, mostramos uma faixa em vez de um número, e o “Dê lance até” passa a usar a ponta de baixo dessa faixa.</li>
+<li><b>Nota</b> (0 a 100) resume a triagem: até 40 pontos pela sobra no pior caso, 15 pelo desconto, 20 pela confiança no valor, 10 pela ocupação, 10 pela matrícula e 5 pela forma de pagamento.</li>
 <li><b>Veredito</b> (Boa compra, Promissor, Cautela, Só com lance menor) junta preço, custos, ocupação e o que foi lido na matrícula. É triagem, não recomendação de compra.</li>
 <li><b>Antes de qualquer lance:</b> leia o edital, peça a matrícula atualizada, confira débitos de condomínio e IPTU e visite o local. Imóvel ocupado pode levar mais de um ano para ser liberado.</li>
 </ul></div>
+<h2>O quanto o valor de mercado acerta</h2>
+<p class="sub">Teste que refazemos quando a base de anúncios é renovada: escondemos um anúncio, estimamos o preço dele só com os outros e comparamos. É o erro contra o preço anunciado, não contra o preço de venda fechado, que não é público.</p>
+<div class="pn" style="margin-bottom:18px"><div class="tw"><table class="cmp" id="pl"></table></div></div>
 <h2>Como calculamos</h2>
 <p class="sub">Isto é uma triagem, não um laudo. Antes de qualquer lance: edital, matrícula atualizada, débitos de condomínio e IPTU e visita ao local.</p>
 <div class="method">
@@ -388,6 +400,6 @@ table.cmp tr.clk{cursor:pointer}table.cmp tr.clk:hover td{background:#f8f8fd}
 <div class="cbar" id="cbar"><span id="cbn"></span><button id="cbGo">Ver lado a lado</button><button class="x2" id="cbX">Limpar</button></div>
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" role="dialog" aria-modal="true"><div class="dh" id="dh"></div><div class="db" id="db"></div><div class="dfoot" id="dfoot"></div></aside>
-<script src="app.js?v=4ff6d195" defer></script>
+<script src="app.js?v=5c1cd596" defer></script>
 </body>
 </html>
